@@ -10,11 +10,6 @@
 <script>
 import service from "@/mixins/service.js";
 
-const hex = (text) =>
-  Array.from(new TextEncoder().encode(text), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-
 export default {
   name: "Navidrome",
   mixins: [service],
@@ -62,18 +57,19 @@ export default {
   },
   methods: {
     fetchData: function () {
-      if (!this.requireConfig("username", "password")) {
+      if (!this.requireConfig("apikey")) {
         return;
       }
-      const query = new URLSearchParams({
-        u: this.item.username,
-        p: `enc:${hex(this.item.password)}`,
-        v: "1.16.1",
-        c: "homer",
-        f: "json",
-      });
       return this.load(
-        this.fetch(`/rest/getScanStatus?${query}`).then((body) => {
+        this.fetch("/rest/getScanStatus", {
+          method: "POST",
+          body: new URLSearchParams({
+            apiKey: this.item.apikey,
+            v: "1.16.1",
+            c: "homer",
+            f: "json",
+          }),
+        }).then((body) => {
           const response = body?.["subsonic-response"];
           if (response?.status !== "ok") {
             throw new Error(

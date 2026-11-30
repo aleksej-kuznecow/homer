@@ -535,13 +535,14 @@ Displays the number of unread articles from your Miniflux RSS reader.
 
 Displays the number of tracks on a [Navidrome](https://www.navidrome.org/) server and when it last scanned them, with a `scanning` status while a scan runs.
 
+**API key**: requires Navidrome 0.65.0 or later. In Navidrome, open **Players & API keys**, create a player for Homer, click **Generate API key** and copy the key before saving.
+
 ```yaml
 - name: "Navidrome"
   type: "Navidrome"
   logo: "assets/tools/sample.png"
   url: https://my-navidrome.url
-  username: "<---your-username--->"
-  password: "<---your-password--->"
+  apikey: "<---your-api-key--->"
   hide: [] # Optional: hides "tracks".
 ```
 
